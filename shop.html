@@ -1,46 +1,100 @@
+
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shop - Souq Heritage</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-</head>      
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
 <body>
 
-
-    <div id="header">
-        <img src="images/LOGO.jpeg" alt="Souq Heritage logo" />
-        <h1>Souq Heritage</h1>
-        <p id="tagline">Authentic Omani crafts, directly from the artisans</p>
-    </div>
-
-    <div id="menu">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html" class="active">Shop</a></li>
-            <li><a href="artisans.html">Artisans</a></li>
-            <li><a href="login-register.html">Login/Register</a></li>
-            <li><a href="add-product.html">Add Product</a></li>
-            <li><a href="cart-checkout.html">Cart</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-    </div>
     
-     <div id="main">
-       
-        <h2>Shop Omani Products</h2>
-        <p class="center">Explore traditional Omani pottery, frankincense, silver and clothing.</p>
+    <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
+        <img src="images/LOGO.jpeg" class="img-fluid rounded"
+             width="100" alt="Souq Heritage logo" />
+        <h1>Souq Heritage</h1>
+        <p>Authentic Omani crafts, directly from the artisans</p>
+    </div>
 
+    
+    <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">Souq Heritage</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="artisans.html">Artisans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login-register.html">Login/Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart-checkout.html">Cart</a>
+                    </li>
+
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculator.html">Calculator</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    
+    <div id="main" class="container my-4">
+
+        <h2 class="text-center">Shop Omani Products</h2>
+
+        <p class="text-center">
+            Explore traditional Omani pottery, frankincense,
+            silver and clothing.
+        </p>
+
+        
         <h3>Search and Filter</h3>
 
-        <form action="https://httpbin.org/get" method="get">
-            <label for="search">Product name:</label>
-            <input type="text" id="search" name="product_name" />
+        <form id="searchForm" class="bg-light p-3 border rounded"
+              onsubmit="searchProducts(); return false;">
 
-            <label for="category">Category:</label>
-            <select id="category" name="category">
+            <label for="search" class="form-label">
+                Product name:
+            </label>
+            <input type="text" id="search" name="product_name"
+                   class="form-control mb-3" />
+
+            <label for="category" class="form-label">Category:</label>
+            <select id="category" name="category" class="form-select mb-3">
                 <option value="all">All Products</option>
                 <option value="pottery">Pottery</option>
                 <option value="frankincense">Frankincense</option>
@@ -48,65 +102,316 @@
                 <option value="clothing">Clothing</option>
             </select>
 
-            <label for="price">Maximum price:</label>
-            <select id="price" name="maximum_price">
+            <label for="price" class="form-label">Maximum price:</label>
+            <select id="price" name="maximum_price" class="form-select mb-3">
                 <option value="all">Any Price</option>
                 <option value="10">OMR 10</option>
                 <option value="20">OMR 20</option>
                 <option value="30">OMR 30</option>
             </select>
 
-            <p>
-                <input type="submit" value="Search" />
-                <input type="reset" value="Clear" />
-            </p>
+            <input type="submit" value="Search" class="btn btn-primary" />
+
+            <input type="reset" value="Clear"
+                   class="btn btn-secondary"
+                   onclick="displayProducts(products)" />
         </form>
-        <h2>Our Products</h2>
 
-        <div class="category">
-            <img src="images/Pottery.png" > 
-            <h3>Bahla Clay Pot</h3>
-            <p class="center">OMR 12.500</p>
+        
+        <h2 class="text-center mt-4">Our Products</h2>
+
+        <div class="row">
+
+            <!-- Product 1 -->
+            <div class="col-md-6 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <img src="images/artisan3.png"
+                         class="card-img-top img-fluid"
+                         alt="Bahla Clay Pot" />
+
+                    <div class="card-body text-center">
+                        <h3 class="h5">Bahla Clay Pot</h3>
+                        <p>OMR 12.500</p>
+                    </div>
+                </div>
+            </div>
+
             
+            <div class="col-md-6 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <img src="images/Frankincense.png"
+                         class="card-img-top img-fluid"
+                         alt="Frankincense Box" />
+
+                    <div class="card-body text-center">
+                        <h3 class="h5">Frankincense Box</h3>
+                        <p> 9.000</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <img src="images/Silver.png"
+                         class="card-img-top img-fluid"
+                         alt="Omani silver pendant" />
+
+                    <div class="card-body text-center">
+                        <h3 class="h5">Silver Pendant</h3>
+                        <p>OMR 25.000</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-6 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <img src="images/Kumma.png"
+                         class="card-img-top img-fluid"
+                         alt="Traditional Omani kumma" />
+
+                    <div class="card-body text-center">
+                        <h3 class="h5">Omani Kumma</h3>
+                        <p>OMR 15.000</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="category">
-            
-            <img src="images/Frankincense.png">
-            <h3>Frankincense Box</h3>
-            <p class="center">OMR 9.000</p>
-            
-        </div>
+        <p class="text-center">
+            <a href="cart-checkout.html" class="btn btn-success">
+                View Sample Cart
+            </a>
+        </p>
 
-        <div class="category">
-            <img src="images/Silver.png" alt="Omani silver pendant" />
-            <h3>Silver Pendant</h3>
-            <p class="center">OMR 25.000</p>
-            
-        </div>
 
-        <div class="category">
-            <img src="images/Kumma.png" alt="Traditional Omani kumma" />
-            <h3>Omani Kumma</h3>
-            <p class="center">OMR 15.000</p>
-           
-        </div>
+        
+        <h2 class="mt-5">Product Table</h2>
 
-        <p class="center"><a href="cart-checkout.html" class="button">View Sample Cart</a></p>
-       
+        <p>
+            Search results and new products will appear in this table.
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (OMR)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable">
+                   
+                </tbody>
+
+            </table>
+        </div>
+        
+
+
+        
+        <h3 class="mt-4">Add New Product</h3>
+
+        <form id="addForm" class="bg-light p-3 border rounded"
+              onsubmit="addProduct(); return false;">
+
+            <label for="newName" class="form-label">
+                Product Name:
+            </label>
+
+            <input type="text" id="newName"
+                   class="form-control mb-3"
+                   required="required" />
+
+            <label for="newCategory" class="form-label">
+                Category:
+            </label>
+
+            <select id="newCategory" class="form-select mb-3">
+                <option value="Pottery">Pottery</option>
+                <option value="Frankincense">Frankincense</option>
+                <option value="Silver">Silver</option>
+                <option value="Clothing">Clothing</option>
+            </select>
+
+            <label for="newPrice" class="form-label">
+                Price (OMR):
+            </label>
+
+            <input type="number" id="newPrice"
+                   class="form-control mb-3"
+                   min="0.001" step="0.001"
+                   required="required" />
+
+            <input type="submit" value="Add Product"
+                   class="btn btn-success" />
+
+        </form>
+        
+
     </div>
+
 
     
-    <div id="footer">
-        <p class="center">&copy; 2026 Souq Heritage - Sultan Qaboos University, COMP3700</p>
-        <p class="center">Email: <a href="mailto:souqheritage.team@gmail.com">souqheritage.team@gmail.com</a></p>
-        <p class="center">
-            <a href="index.html">Home</a> |
-            <a href="shop.html">Shop</a> |
-            <a href="about.html">About Us</a> |
-            <a href="contact.html">Contact Us</a>
+    <div id="footer" class="container-fluid bg-dark text-white text-center p-3">
+
+        <p>
+            &copy; 2026 Souq Heritage -
+            Sultan Qaboos University, COMP3700
         </p>
+
+        <p>
+            Email:
+            <a href="mailto:souqheritage.team@gmail.com"
+               class="text-white">
+                souqheritage.team@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="index.html" class="text-white">Home</a> |
+            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="about.html" class="text-white">About Us</a> |
+            <a href="contact.html" class="text-white">Contact Us</a>
+        </p>
+
     </div>
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    
+    <script type="text/javascript">
+
+        // Product constructor
+        // Creates a product object with three properties.
+        function Product(name, category, price) {
+            this.name = name;
+            this.category = category;
+            this.price = price;
+        }
+
+
+        
+        var products = [
+            new Product("Bahla Clay Pot", "Pottery", 12.500),
+            new Product("Frankincense Box", "Frankincense", 9.000),
+            new Product("Silver Pendant", "Silver", 25.000),
+            new Product("Omani Kumma", "Clothing", 15.000)
+        ];
+
+
+        
+        function displayProducts(list) {
+
+            var table = document.getElementById("productTable");
+
+            
+            table.innerHTML = "";
+
+            
+            for (var i = 0; i < list.length; i++) {
+
+                
+                var row = table.insertRow();
+
+                
+                var cell1 = row.insertCell(0);
+                var cell2 = row.insertCell(1);
+                var cell3 = row.insertCell(2);
+
+                
+                cell1.textContent = list[i].name;
+                cell2.textContent = list[i].category;
+                cell3.textContent = list[i].price.toFixed(3);
+            }
+        }
+
+
+        
+        function addProduct() {
+
+            
+            var name = document.getElementById("newName").value;
+
+            var category = document.getElementById("newCategory").value;
+
+            var price = Number(document.getElementById("newPrice").value);
+
+            
+            var newProduct = new Product(name, category, price);
+
+            
+            products.push(newProduct);
+
+            
+            displayProducts(products);
+
+            
+            document.getElementById("addForm").reset();
+
+            
+            document.getElementById("searchForm").reset();
+
+            alert("Product added successfully!");
+        }
+
+
+        
+        function searchProducts() {
+
+           
+            var name = document.getElementById("search").value.toLowerCase();
+
+            var category = document.getElementById("category").value;
+
+            var price = document.getElementById("price").value;
+
+            
+            var results = [];
+
+            
+            for (var i = 0; i < products.length; i++) {
+
+                var product = products[i];
+
+                
+                var nameMatch =
+                    product.name.toLowerCase().indexOf(name) != -1;
+
+                
+                var categoryMatch =
+                    category == "all" ||
+                    product.category.toLowerCase() == category;
+
+                
+                var priceMatch =
+                    price == "all" ||
+                    product.price <= Number(price);
+
+                
+                if (nameMatch && categoryMatch && priceMatch) {
+                    results.push(product);
+                }
+            }
+
+            
+            displayProducts(results);
+        }
+
+
+        
+        displayProducts(products);
+
+    </script>
+    
 
 </body>
 </html>
