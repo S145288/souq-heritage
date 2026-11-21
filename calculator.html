@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bill Calculator - Souq Heritage</title>
+
+    <!-- [NEW 1] Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- [NEW 2] Bootstrap Header -->
+    <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
+        <img src="images/LOGO.jpeg" class="img-fluid rounded"
+             width="100" alt="Souq Heritage logo" />
+
+        <h1>Souq Heritage</h1>
+        <p>Authentic Omani crafts, directly from the artisans</p>
+    </div>
+
+
+    <!-- [NEW 3] Bootstrap Navigation -->
+    <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                Souq Heritage
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="artisans.html">Artisans</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="login-register.html">Login/Register</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart-checkout.html">Cart</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="calculator.html">Calculator</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="funpage.html">funpage</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!-- Main content using Bootstrap Container !-->
+
+    <div id="main" class="container my-4">
+
+        <h2 class="text-center">Bill Calculator</h2>
+
+        <p class="text-center">
+            Calculate the total cost of your Omani products.
+        </p>
+
+
+        <!-- Calculator Form -->
+        <h3>Select Products</h3>
+
+        <form id="billForm"
+              class="bg-light border rounded p-3 was-validated"
+              onsubmit="calculateBill(); return false;">
+
+            <div class="row">
+
+                <!-- product 1 -->
+                <div class="col-md-6 mb-3">
+                    <label for="pottery" class="form-label">
+                        Bahla Clay Pot (OMR 12.500)
+                    </label>
+
+                    <input type="number" id="pottery"
+                           class="form-control"
+                           min="0" max="20" step="1"
+                           value="0" required="required" />
+                </div>
+
+
+                <!-- product 2 -->
+                <div class="col-md-6 mb-3">
+                    <label for="frankincense" class="form-label">
+                        Frankincense Box (OMR 9.000)
+                    </label>
+
+                    <input type="number" id="frankincense"
+                           class="form-control"
+                           min="0" max="20" step="1"
+                           value="0" required="required" />
+                </div>
+
+
+                <!-- product 3 -->
+                <div class="col-md-6 mb-3">
+                    <label for="silver" class="form-label">
+                        Silver Pendant (OMR 25.000)
+                    </label>
+
+                    <input type="number" id="silver"
+                           class="form-control"
+                           min="0" max="20" step="1"
+                           value="0" required="required" />
+                </div>
+
+
+                <!-- product 4 -->
+                <div class="col-md-6 mb-3">
+                    <label for="kumma" class="form-label">
+                        Omani Kumma (OMR 15.000)
+                    </label>
+
+                    <input type="number" id="kumma"
+                           class="form-control"
+                           min="0" max="20" step="1"
+                           value="0" required="required" />
+                </div>
+
+            </div>
+
+
+            <!-- customer age -->
+            <div class="mb-3">
+                <label for="age" class="form-label">
+                    Customer Age:
+                </label>
+
+                <input type="number" id="age"
+                       class="form-control"
+                       min="0" max="120"
+                       value="25" required="required" />
+
+                <div class="invalid-feedback">
+                    Please enter a valid age.
+                </div>
+            </div>
+
+
+            <!-- delivery or not -->
+            <div class="mb-3">
+                <label for="delivery" class="form-label">
+                    Delivery Method:
+                </label>
+
+                <select id="delivery" class="form-select">
+                    <option value="delivery">Home Delivery</option>
+                    <option value="pickup">Store Pickup</option>
+                </select>
+            </div>
+
+
+            <!-- gift or not  -->
+            <div class="form-check mb-3">
+
+                <input type="checkbox"
+                       id="gift"
+                       class="form-check-input" />
+
+                <label for="gift" class="form-check-label">
+                    Gift Wrapping (+ OMR 1.000)
+                </label>
+
+            </div>
+
+
+            <!-- discount information -->
+            <p class="text-success fw-bold">
+                Customers above 60 years old receive a 10% discount
+                when the product subtotal is OMR 20 or more.
+            </p>
+
+            <p class="text-primary">
+                Home delivery is free for product subtotals
+                of OMR 30 or more.
+            </p>
+
+
+            <!-- buttons -->
+            <button type="submit" class="btn btn-success">
+                Calculate Bill
+            </button>
+
+            <button type="reset" class="btn btn-secondary"
+                    onclick="clearBill()">
+                Clear
+            </button>
+
+        </form>
+
+
+        <!-- Bill result -->
+        <h3 class="mt-4">Bill Summary</h3>
+
+        <p id="message" class="text-danger"></p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Details</th>
+                        <th>Amount (OMR)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Subtotal</td>
+                        <td id="subtotal">0.000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Discount</td>
+                        <td id="discount">0.000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Delivery Fee</td>
+                        <td id="deliveryFee">0.000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Gift Wrapping</td>
+                        <td id="giftFee">0.000</td>
+                    </tr>
+
+                    <tr class="table-warning">
+                        <th>Grand Total</th>
+                        <th id="grandTotal">0.000</th>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <p class="text-center">
+            <a href="shop.html" class="btn btn-primary">
+                Continue Shopping
+            </a>
+        </p>
+
+    </div>
+
+
+    <!--  Bootstrap Footer -->
+    <div id="footer" class="container-fluid bg-dark text-white text-center p-3">
+
+        <p>
+            &copy; 2026 Souq Heritage -
+            Sultan Qaboos University, COMP3700
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:souqheritage.team@gmail.com"
+               class="text-white">
+                souqheritage.team@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="index.html" class="text-white">Home</a> |
+            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="about.html" class="text-white">About Us</a> |
+            <a href="contact.html" class="text-white">Contact Us</a>
+        </p>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!--  JavaScript Bill Calculator -->
+    <script type="text/javascript">
+
+        // This function calculates the customer bill
+        function calculateBill() {
+
+            var form = document.getElementById("billForm");
+
+            // Check that all input values are valid
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            // Get product quantities from the form
+            var pottery = Number(document.getElementById("pottery").value);
+            var frankincense = Number(document.getElementById("frankincense").value);
+            var silver = Number(document.getElementById("silver").value);
+            var kumma = Number(document.getElementById("kumma").value);
+
+            // Get the customer age.
+            var age = Number(document.getElementById("age").value);
+
+            // Get the selected delivery method.
+            var deliveryMethod = document.getElementById("delivery").value;
+
+            // Check if gift wrapping is selected.
+            var gift = document.getElementById("gift").checked;
+
+
+            // Calculate total quantity of products.
+            var quantity = pottery + frankincense + silver + kumma;
+
+            // Show a message if no products are selected.
+            if (quantity == 0) {
+                document.getElementById("message").innerText =
+                    "Please select at least one product.";
+                return;
+            }
+
+            // Remove the previous error message.
+            document.getElementById("message").innerText = "";
+
+
+            // Calculate subtotal using multiplication and addition.
+            var subtotal =
+                (pottery * 12.500) +
+                (frankincense * 9.000) +
+                (silver * 25.000) +
+                (kumma * 15.000);
+
+
+            // Calculate discount.
+            // Customers above 60 receive 10% off
+            // if the subtotal is at least OMR 20.
+            var discount = 0;
+
+            if (age > 60 && subtotal >= 20) {
+                discount = subtotal * 0.10;
+            }
+            else {
+                discount = 0;
+            }
+
+
+            // Calculate delivery fee.
+            // Pickup is free.
+            // Home delivery costs OMR 2 below OMR 30.
+            var deliveryFee = 0;
+
+            if (deliveryMethod == "delivery" && subtotal < 30) {
+                deliveryFee = 2;
+            }
+            else {
+                deliveryFee = 0;
+            }
+
+
+            // Calculate gift wrapping fee.
+            var giftFee = 0;
+
+            if (gift == true) {
+                giftFee = 1;
+            }
+            else {
+                giftFee = 0;
+            }
+
+
+            // Calculate the final bill.
+            // Total = Subtotal - Discount + Delivery + Gift
+            var total = subtotal - discount + deliveryFee + giftFee;
+
+
+            // Display the results in the HTML table.
+            // toFixed(3) shows three decimal places.
+            document.getElementById("subtotal").innerText =
+                subtotal.toFixed(3);
+
+            document.getElementById("discount").innerText =
+                discount.toFixed(3);
+
+            document.getElementById("deliveryFee").innerText =
+                deliveryFee.toFixed(3);
+
+            document.getElementById("giftFee").innerText =
+                giftFee.toFixed(3);
+
+            document.getElementById("grandTotal").innerText =
+                total.toFixed(3);
+
+        }
+
+
+        // This function clears the previous bill results.
+        function clearBill() {
+
+            document.getElementById("subtotal").innerText = "0.000";
+            document.getElementById("discount").innerText = "0.000";
+            document.getElementById("deliveryFee").innerText = "0.000";
+            document.getElementById("giftFee").innerText = "0.000";
+            document.getElementById("grandTotal").innerText = "0.000";
+
+            document.getElementById("message").innerText = "";
+        }
+
+    </script>
+
+</body>
+</html>
