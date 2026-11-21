@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Souq Heritage - Fun Page</title>
+    <!-- Load Bootstrap 5 CSS CDN  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light text-dark d-flex flex-column min-vh-100">
+
+    <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
+        <img src="images/LOGO.jpeg" class="img-fluid rounded"
+             width="100" alt="Souq Heritage logo" />
+        <h1>Souq Heritage</h1>
+        <p>Authentic Omani crafts, directly from the artisans</p>
+    </div>
+
+    <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                Souq Heritage
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="artisans.html">Artisans</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="login-register.html">Login/Register</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart-checkout.html">Cart</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculator.html">Calculator</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="funpage.html">funpage</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Game Section -->
+    <main class="container my-4 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white text-center">
+                        <h2 class="h4 mb-0">Omani Craft Sentence Builder</h2>
+                    </div>
+
+                    <div class="card-body bg-white p-4">
+                        <!-- Score and Round Display -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary fs-6">Round: <span id="roundNum">1</span> / 3</span>
+                            <span class="badge bg-success fs-6">Score: <span id="scoreNum">0</span></span>
+                        </div>
+
+                        <!-- Craft Clue Box -->
+                        <div class="alert alert-warning text-center">
+                            <strong>Clue:</strong> <span id="clueText">Loading clue...</span>
+                        </div>
+
+                        <!-- Hint Paragraph (Hidden initially using Bootstrap d-none class instead of inline style) -->
+                        <p id="hintText" class="text-center text-info fw-bold d-none"></p>
+
+                        <!-- Area where clicked words appear to form the sentence -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Your Sentence:</label>
+                            <div id="sentenceBox" class="p-3 border rounded bg-light fs-5 text-dark">
+                                Click the words below in the correct order...
+                            </div>
+                        </div>
+
+                        <!-- Word Bank Buttons -->
+                        <div class="mb-4 text-center">
+                            <p class="small text-muted mb-2">Click words to build the sentence:</p>
+                            <div id="wordButtonsArea" class="d-flex flex-wrap justify-content-center gap-2">
+                                <!-- Buttons inserted here dynamically by loadRound() -->
+                            </div>
+                        </div>
+
+                        <!-- Game Control Buttons -->
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <button type="button" class="btn btn-success" onclick="checkSentence()">Check Answer</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearSentence()">Clear</button>
+                            <button type="button" class="btn btn-info text-white" onclick="showHint()">Show Hint</button>
+                            <button type="button" class="btn btn-outline-danger" onclick="restartGame()">Restart</button>
+                        </div>
+
+                        <!-- Dynamic Result Feedback Message -->
+                        <div id="resultMessage" class="text-center fw-bold fs-5 mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer" class="container-fluid bg-dark text-white text-center p-3">
+
+        <p>
+            &copy; 2026 Souq Heritage -
+            Sultan Qaboos University, COMP3700
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:souqheritage.team@gmail.com"
+               class="text-white">
+                souqheritage.team@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="index.html" class="text-white">Home</a> |
+            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="about.html" class="text-white">About Us</a> |
+            <a href="contact.html" class="text-white">Contact Us</a>
+        </p>
+
+    </div>
+
+    <!-- Bootstrap JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript for Omani Craft Sentence Builder Game -->
+    <script type="text/javascript">
+        // Arrays storing the 3 game rounds (Clues, Hints, Scrambled Words, and Correct Sentences)
+        const clues = [
+            "A famous pottery town in Oman where artisan Salim Al-Hinai works.",
+            "A fragrant resin harvested in Salalah, Dhofar by Khalid Al-Mahri.",
+            "A traditional embroidered Omani cap worn by men."
+        ];
+
+        const hints = [
+            "Hint: Starts with 'Bahla is famous...'",
+            "Hint: Starts with 'Dhofar produces...'",
+            "Hint: Starts with 'The Omani Kumma...'"
+        ];
+
+        const scrambledWords = [
+            ["pottery", "Bahla", "for", "traditional", "famous", "is"],
+            ["frankincense", "produces", "high", "Dhofar", "quality"],
+            ["hand", "Kumma", "Omani", "is", "embroidered", "The"]
+        ];
+
+        const correctSentences = [
+            "Bahla is famous for traditional pottery",
+            "Dhofar produces high quality frankincense",
+            "The Omani Kumma is hand embroidered"
+        ];
+
+        // Global variables to track the current round, score, and the user's built sentence
+        var currentRound = 0;
+        var score = 0;
+        var userSentence = "";
+
+        // Function to load the current round's clue and scrambled word buttons onto the page
+        function loadRound() {
+            userSentence = "";
+            document.getElementById("sentenceBox").innerHTML = "Click the words below in the correct order...";
+            document.getElementById("resultMessage").innerHTML = "";
+            document.getElementById("hintText").classList.add("d-none");
+
+            document.getElementById("roundNum").innerHTML = currentRound + 1;
+            document.getElementById("scoreNum").innerHTML = score;
+            document.getElementById("clueText").innerHTML = clues[currentRound];
+            document.getElementById("hintText").innerHTML = hints[currentRound];
+
+            var wordsList = scrambledWords[currentRound];
+            var buttonsHTML = "";
+
+            for (var i = 0; i < wordsList.length; i++) {
+                buttonsHTML += '<button type="button" class="btn btn-outline-dark" onclick="addWord(this)">' + wordsList[i] + '</button>';
+            }
+
+            document.getElementById("wordButtonsArea").innerHTML = buttonsHTML;
+        }
+
+        // Function called when a user clicks a word button
+        function addWord(btnElement) {
+            var selectedWord = btnElement.innerText;
+
+            if (userSentence === "") {
+                userSentence = selectedWord;
+            } else {
+                userSentence = userSentence + " " + selectedWord;
+            }
+
+            document.getElementById("sentenceBox").innerHTML = userSentence;
+
+            btnElement.className = "btn btn-success";
+            btnElement.disabled = true;
+        }
+
+        //  Function to clear the current sentence and re-enable all word buttons
+        function clearSentence() {
+            loadRound();
+        }
+
+        //Function to reveal the hidden hint paragraph by removing Bootstrap's d-none class
+        function showHint() {
+            document.getElementById("hintText").classList.remove("d-none");
+        }
+
+        //Function to check whether the user's built sentence matches the correct answer
+        function checkSentence() {
+            var messageBox = document.getElementById("resultMessage");
+
+            if (userSentence === correctSentences[currentRound]) {
+                score = score + 10;
+                document.getElementById("scoreNum").innerHTML = score;
+
+                messageBox.className = "text-center fw-bold fs-5 mt-3 text-success";
+                messageBox.innerHTML = "Correct! Great job!";
+
+                currentRound++;
+                if (currentRound < correctSentences.length) {
+                    alert("Correct! Moving to Round " + (currentRound + 1));
+                    loadRound();
+                } else {
+                    messageBox.innerHTML = "Congratulations! You completed all 3 Omani Craft sentences! Final Score: " + score + "/30";
+                    document.getElementById("wordButtonsArea").innerHTML = "";
+                }
+            } else {
+                messageBox.className = "text-center fw-bold fs-5 mt-3 text-danger";
+                messageBox.innerHTML = "Not quite right! Click 'Clear' and try arranging the words again.";
+            }
+        }
+
+        // Function to restart the game from Round 1
+        function restartGame() {
+            currentRound = 0;
+            score = 0;
+            loadRound();
+        }
+
+        // Automatically start Round 1 when the page finishes loading
+        window.onload = loadRound;
+    </script>
+</body>
+</html>
