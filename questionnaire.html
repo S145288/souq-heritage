@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souq Heritage - Customer Questionnaire</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="index.html">
+                <img src="images/LOGO.jpeg" alt="Souq Heritage logo" width="40" height="40" class="rounded-circle me-2">
+                <span>Souq Heritage</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artisans.html">Artisans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="add-product.html">Add Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart-checkout.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-warning fw-semibold active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Explore More
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item active" href="questionnaire.html">Customer Questionnaire</a></li>
+                            <li><a class="dropdown-item" href="calculate.html">Bill Calculator</a></li>
+                            <li><a class="dropdown-item" href="funpage.html">Heritage Fun Game</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-outline-warning btn-sm mt-1" href="login-register.html">Login / Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-warning-subtle border-bottom py-4">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold text-dark">Customer Experience Questionnaire</h1>
+            <p class="lead text-secondary mb-0">Share your thoughts on Souq Heritage and help us support Omani artisans</p>
+        </div>
+    </header>
+
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div id="successAlert" class="alert alert-success d-none shadow-sm" role="alert">
+                    <h4 class="alert-heading fw-bold">Thank You for Your Feedback!</h4>
+                    <p id="summaryOutput" class="mb-0"></p>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">
+                        Customer Feedback Survey
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="questionnaireForm" novalidate>
+
+                            <div class="mb-3">
+                                <label for="custName" class="form-label fw-semibold">1. Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="custName" placeholder="e.g., Salim Al-Hinai">
+                                <div id="nameFeedback" class="invalid-feedback">
+                                    Full name must contain at least two words using alphabetic letters only (e.g., First Last).
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="custPhone" class="form-label fw-semibold">2. Omani Mobile Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="custPhone" placeholder="e.g., 91234567 or +96891234567">
+                                <div id="phoneFeedback" class="invalid-feedback">
+                                    Please enter a valid 8-digit Omani mobile number starting with 7 or 9 (optional +968 prefix).
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="craftRegion" class="form-label fw-semibold">3. Which Omani craft region interests you most?</label>
+                                <select id="craftRegion" class="form-select">
+                                    <option value="Ad Dakhiliyah ">Al Dakhiliya (Silver and Pottery) </option>
+                                    <option value="Dhofar ">Dhofar (Frankincense)</option>
+                                    <option value="Ash Sharqiyah ">Ash Sharqiyah (Traditional Weaving)</option>
+                                    <option value="Muscat ">Muscat (Muttrah Souq Heritage)</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold d-block">4. How satisfied are you with our website design and ease of use? <span class="text-danger">*</span></label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="satisfaction" id="satExcellent" value="Excellent">
+                                    <label class="form-check-label" for="satExcellent">Excellent</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="satisfaction" id="satGood" value="Good">
+                                    <label class="form-check-label" for="satGood">Good</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="satisfaction" id="satAverage" value="Average">
+                                    <label class="form-check-label" for="satAverage">Average</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="satisfaction" id="satPoor" value="Poor">
+                                    <label class="form-check-label" for="satPoor">Needs Improvement</label>
+                                </div>
+                                <div id="radioFeedback" class="text-danger small mt-1 d-none">
+                                    Please select one satisfaction rating option.
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold d-block">5. Which craft categories would you like to see more of? (Select at least 2) <span class="text-danger">*</span></label>
+                                <div class="form-check">
+                                    <input class="form-check-input craft-check" type="checkbox" value="Pottery" id="chkPottery">
+                                    <label class="form-check-label" for="chkPottery">Handmade Clay Pottery</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input craft-check" type="checkbox" value="Silver Jewellery" id="chkSilver">
+                                    <label class="form-check-label" for="chkSilver">Traditional Silver Jewellery</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input craft-check" type="checkbox" value="Frankincense" id="chkFrankincense">
+                                    <label class="form-check-label" for="chkFrankincense">Dhofari Frankincense & Burners</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input craft-check" type="checkbox" value="Omani Clothing" id="chkClothing">
+                                    <label class="form-check-label" for="chkClothing">Omani Kumma & Traditional Attire</label>
+                                </div>
+                                <div id="checkboxFeedback" class="text-danger small mt-1 d-none">
+                                    Please select at least two craft categories.
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="suggestions" class="form-label fw-semibold">6. Additional Suggestions or Comments <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="suggestions" rows="4" placeholder="Write at least 15 characters and 3 words explaining your experience..."></textarea>
+                                <div id="textareaFeedback" class="invalid-feedback">
+                                    Your comment must be at least 15 characters long and contain at least 3 separate words.
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-warning fw-bold px-4">Submit Questionnaire</button>
+                                <button type="reset" id="resetSurveyBtn" class="btn btn-outline-secondary px-4">Reset Form</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 Souq Heritage - Sultan Qaboos University, COMP3700</p>
+            <p class="mb-2">Email: <a href="mailto:souqheritage.team@gmail.com" class="text-warning text-decoration-none">souqheritage.team@gmail.com</a></p>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="index.html" class="text-light text-decoration-none">Home</a>
+                <a href="shop.html" class="text-light text-decoration-none">Shop</a>
+                <a href="about.html" class="text-light text-decoration-none">About Us</a>
+                <a href="contact.html" class="text-light text-decoration-none">Contact Us</a>
+                <a href="questionnaire.html" class="text-warning text-decoration-none">Questionnaire</a>
+                <a href="calculate.html" class="text-warning text-decoration-none">Calculator</a>
+                <a href="funpage.html" class="text-warning text-decoration-none">Fun Page</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Grab references to the form and all interactive elements
+        const questionnaireForm = document.getElementById("questionnaireForm");
+        const custNameInput = document.getElementById("custName");
+        const custPhoneInput = document.getElementById("custPhone");
+        const suggestionsInput = document.getElementById("suggestions");
+        const radioFeedback = document.getElementById("radioFeedback");
+        const checkboxFeedback = document.getElementById("checkboxFeedback");
+        const successAlert = document.getElementById("successAlert");
+        const summaryOutput = document.getElementById("summaryOutput");
+        const resetSurveyBtn = document.getElementById("resetSurveyBtn");
+
+        /** 
+         * 1) Full Name Validation
+         * verify that the user entered at least two words
+         * verify it consist exclusively of alphabetic characters and spaces.
+        */ 
+        function validateFullName() {
+            const nameValue = custNameInput.value.trim();
+            const fullNamePattern = /^[A-Za-z]{2,}(?:[\s-][A-Za-z]{2,})+$/;
+
+            if (fullNamePattern.test(nameValue)) {
+                custNameInput.classList.remove("is-invalid");
+                custNameInput.classList.add("is-valid");
+                return true;
+            } else {
+                custNameInput.classList.remove("is-valid");
+                custNameInput.classList.add("is-invalid");
+                return false;
+            }
+        }
+
+        /**
+         * 2) Omani Mobile Phone Number Validation
+         * Optional +968 or 00968 country code followed by 8 digits starting with 7 or 9.
+         */
+        function validateOmaniPhone() {
+            const phoneValue = custPhoneInput.value.trim().replace(/\s+/g, "");
+            const omanPhonePattern = /^(?:(?:\+|00)968)?[79]\d{7}$/;
+
+            if (omanPhonePattern.test(phoneValue)) {
+                custPhoneInput.classList.remove("is-invalid");
+                custPhoneInput.classList.add("is-valid");
+                return true;
+            } else {
+                custPhoneInput.classList.remove("is-valid");
+                custPhoneInput.classList.add("is-invalid");
+                return false;
+            }
+        }
+
+        /**
+         * 3) Radio Button Selection Validation
+         * Ensures the user selected one of the provided radio buttons.
+         */
+        function validateSatisfactionRadio() {
+            const selectedRadio = document.querySelector('input[name="satisfaction"]:checked');
+            if (selectedRadio) {
+                radioFeedback.classList.add("d-none");
+                return true;
+            } else {
+                radioFeedback.classList.remove("d-none");
+                return false;
+            }
+        }
+
+        /**
+         * 4) Multi-Checkbox Minimum Selection Validation
+         * Counts how many craft checkboxes are checked and enforces a minimum of 2 selections.
+         */
+        function validateCraftCheckboxes() {
+            const checkedBoxes = document.querySelectorAll(".craft-check:checked");
+            if (checkedBoxes.length >= 2) {
+                checkboxFeedback.classList.add("d-none");
+                return true;
+            } else {
+                checkboxFeedback.classList.remove("d-none");
+                return false;
+            }
+        }
+
+        /**
+         * 5) Textarea Content Depth Validation
+         * Checks both total character length of more than 14 and word count of more than 2.
+         */
+        function validateSuggestions() {
+            const textValue = suggestionsInput.value.trim();
+            const wordCount = textValue.split(/\s+/).filter(word => word.length > 0).length;
+
+            if (textValue.length >= 15 && wordCount >= 3) {
+                suggestionsInput.classList.remove("is-invalid");
+                suggestionsInput.classList.add("is-valid");
+                return true;
+            } else {
+                suggestionsInput.classList.remove("is-valid");
+                suggestionsInput.classList.add("is-invalid");
+                return false;
+            }
+        }
+
+        // Attach live validation listeners for immediate feedback while typing
+        custNameInput.addEventListener("input", validateFullName);
+        custPhoneInput.addEventListener("input", validateOmaniPhone);
+        suggestionsInput.addEventListener("input", validateSuggestions);
+
+        // Form submission handler that runs all validation functions
+        questionnaireForm.addEventListener("submit", function (event) {
+            event.preventDefault(); // Prevent default page reload
+
+            const isNameValid = validateFullName();
+            const isPhoneValid = validateOmaniPhone();
+            const isRadioValid = validateSatisfactionRadio();
+            const isCheckboxValid = validateCraftCheckboxes();
+            const isTextValid = validateSuggestions();
+
+            // Only show success summary if every single rule passes
+            if (isNameValid && isPhoneValid && isRadioValid && isCheckboxValid && isTextValid) {
+                const selectedRating = document.querySelector('input[name="satisfaction"]:checked').value;
+                const selectedRegion = document.getElementById("craftRegion").value;
+                const chosenCrafts = Array.from(document.querySelectorAll(".craft-check:checked"))
+                                          .map(cb => cb.value)
+                                          .join(", ");
+
+                summaryOutput.textContent =
+                    `We received your response, ${custNameInput.value.trim()} (${custPhoneInput.value.trim()}). ` +
+                    `You rated us "${selectedRating}", favored ${selectedRegion}, and selected: ${chosenCrafts}.`;
+
+                successAlert.classList.remove("d-none");
+                successAlert.scrollIntoView({ behavior: "smooth" });
+            } else {
+                successAlert.classList.add("d-none");
+            }
+        });
+
+        // Clean up validation states and alerts when Reset Form is clicked
+        resetSurveyBtn.addEventListener("click", function () {
+            [custNameInput, custPhoneInput, suggestionsInput].forEach(el => {
+                el.classList.remove("is-valid", "is-invalid");
+            });
+            radioFeedback.classList.add("d-none");
+            checkboxFeedback.classList.add("d-none");
+            successAlert.classList.add("d-none");
+        });
+    </script>
+</body>
+</html>
