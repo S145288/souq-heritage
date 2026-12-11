@@ -1,0 +1,14 @@
+<?php
+// db.php - connects PHP to the MySQL database.
+// Every other PHP file includes this one with: require "db.php";
+// Default XAMPP settings: server = localhost, user = root, password = (empty)
+$conn = new mysqli("localhost", "root", "", "souq_heritage");
+
+// If the connection fails, stop and show the reason
+if ($conn->connect_error) {
+    die("Database connection failed: " . $conn->connect_error);
+}
+
+// Make sure Arabic and English letters are stored correctly
+$conn->set_charset("utf8mb4");
+?>
