@@ -1,4 +1,84 @@
+<?php
 
+require_once "db.php";
+require_once "Product.php";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $name = trim($_POST["newName"]);
+    $category = $_POST["newCategory"];
+    $price = $_POST["newPrice"];
+
+    if ($name != "" && is_numeric($price) && $price > 0) {
+
+        $sql = "INSERT INTO products (name, category, price)
+                VALUES (?, ?, ?)";
+
+        $stmt = $conn->prepare($sql);
+
+        $stmt->bind_param("ssd", $name, $category, $price);
+
+        $stmt->execute();
+
+        $stmt->close();
+
+        header("Location: shop.php");
+        exit();
+    }
+}
+
+$products = array();
+
+$sql = "SELECT * FROM products";
+
+$result = $conn->query($sql);
+
+while ($row = $result->fetch_assoc()) {
+
+    $products[] = new Product(
+        $row["id"],
+        $row["name"],
+        $row["category"],
+        $row["price"]
+    );
+}
+
+function displayProducts($products) {
+
+    if (count($products) == 0) {
+
+        echo "<tr><td colspan='5'>No products found</td></tr>";
+
+    } else {
+
+        foreach ($products as $product) {
+
+            echo "<tr>";
+
+            echo "<td>" . htmlspecialchars($product->getName()) . "</td>";
+
+            echo "<td>" . htmlspecialchars($product->getCategory()) . "</td>";
+
+            echo "<td>" . number_format($product->getPrice(), 3) . "</td>";
+
+            echo "<td>
+                  <a class='btn btn-warning btn-sm'
+                  href='update_product.php?id=" .
+                  $product->getId() . "'>Update</a>
+                  </td>";
+
+            echo "<td>
+                  <a class='btn btn-danger btn-sm'
+                  href='delete_product.php?id=" .
+                  $product->getId() . "'>Delete</a>
+                  </td>";
+
+            echo "</tr>";
+        }
+    }
+}
+
+?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
@@ -39,7 +119,7 @@
                         <a class="nav-link" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="shop.html">Shop</a>
+                        <a class="nav-link active" href="shop.php">Shop</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="artisans.html">Artisans</a>
@@ -84,8 +164,8 @@
         
         <h3>Search and Filter</h3>
 
-        <form id="searchForm" class="bg-light p-3 border rounded"
-              onsubmit="searchProducts(); return false;">
+       <form id="searchForm" class="bg-light p-3 border rounded"
+      action="search_products.php" method="GET">
 
             <label for="search" class="form-label">
                 Product name:
@@ -102,19 +182,29 @@
                 <option value="clothing">Clothing</option>
             </select>
 
-            <label for="price" class="form-label">Maximum price:</label>
-            <select id="price" name="maximum_price" class="form-select mb-3">
-                <option value="all">Any Price</option>
-                <option value="10">OMR 10</option>
+            <label for="minPrice" class="form-label">
+            Minimum price:
+            </label>
+
+            <input type="number" id="minPrice"
+            name="minimum_price"
+            class="form-control mb-3"
+            min="0" step="0.001" />
+
+            <label for="maxPrice" class="form-label">Maximum price:</label>
+            <input type="number" id="maxPrice"
+                   name="maximum_price"
+                   class="form-control mb-3"
+                   min="0" step="0.001" />
+        </form>
+
                 <option value="20">OMR 20</option>
                 <option value="30">OMR 30</option>
             </select>
 
             <input type="submit" value="Search" class="btn btn-primary" />
 
-            <input type="reset" value="Clear"
-                   class="btn btn-secondary"
-                   onclick="displayProducts(products)" />
+            <a href="shop.php" class="btn btn-secondary">Clear</a>
         </form>
 
         
@@ -195,44 +285,49 @@
         </p>
 
         <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover">
+    <table class="table table-bordered table-striped table-hover">
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>Product Name</th>
-                        <th>Category</th>
-                        <th>Price (OMR)</th>
-                    </tr>
-                </thead>
+        <thead class="table-dark">
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price (OMR)</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
 
-                <tbody id="productTable">
-                   
-                </tbody>
+        <tbody>
 
-            </table>
-        </div>
+            <?php
+            displayProducts($products);
+            ?>
+
+        </tbody>
+
+    </table>
+</div>
         
 
 
         
         <h3 class="mt-4">Add New Product</h3>
 
-        <form id="addForm" class="bg-light p-3 border rounded"
-              onsubmit="addProduct(); return false;">
+        <form id="addForm" class="bg-light p-3 border rounded" action="shop.php" method="POST">
 
             <label for="newName" class="form-label">
                 Product Name:
             </label>
 
-            <input type="text" id="newName"
-                   class="form-control mb-3"
-                   required="required" />
+            <input type="text" id="newName" name="newName"
+            class="form-control mb-3"
+            required="required" />
 
             <label for="newCategory" class="form-label">
                 Category:
             </label>
 
-            <select id="newCategory" class="form-select mb-3">
+            <select id="newCategory" name="newCategory " class="form-select mb-3">
                 <option value="Pottery">Pottery</option>
                 <option value="Frankincense">Frankincense</option>
                 <option value="Silver">Silver</option>
@@ -243,10 +338,10 @@
                 Price (OMR):
             </label>
 
-            <input type="number" id="newPrice"
-                   class="form-control mb-3"
-                   min="0.001" step="0.001"
-                   required="required" />
+            <input type="number" id="newPrice" name="newPrice"
+            class="form-control mb-3"
+            min="0.001" step="0.001"
+            required="required" />
 
             <input type="submit" value="Add Product"
                    class="btn btn-success" />
@@ -275,7 +370,7 @@
 
         <p>
             <a href="index.html" class="text-white">Home</a> |
-            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="shop.php" class="text-white">Shop</a> |
             <a href="about.html" class="text-white">About Us</a> |
             <a href="contact.html" class="text-white">Contact Us</a>
         </p>

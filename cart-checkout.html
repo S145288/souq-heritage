@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cart and Checkout - Souq Heritage</title>
 
-    <!-- [CHANGED 1] Replaced style.css with Bootstrap -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 
 <body>
 
-    <!-- [CHANGED 2] Bootstrap Header -->
+    
     <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
         <img src="images/LOGO.jpeg" class="img-fluid rounded"
              width="100" alt="Souq Heritage logo" />
@@ -20,7 +20,7 @@
     </div>
 
 
-    <!-- [CHANGED 3] Bootstrap Navigation Bar -->
+   
     <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
 
@@ -41,7 +41,7 @@
                         <a class="nav-link" href="index.html">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="shop.html">Shop</a>
+                        <a class="nav-link" href="shop.php">Shop</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="artisans.html">Artisans</a>
@@ -56,7 +56,7 @@
                         <a class="nav-link active" href="cart-checkout.html">Cart</a>
                     </li>
 
-                    <!-- [NEW] Calculator link -->
+                    
                     <li class="nav-item">
                         <a class="nav-link" href="calculator.html">Calculator</a>
                     </li>
@@ -73,7 +73,7 @@
     </nav>
 
 
-    <!-- [CHANGED 4] Main content with Bootstrap -->
+    
     <div id="main" class="container my-4">
 
         <h2 class="text-center">Cart and Checkout</h2>
@@ -83,7 +83,7 @@
         </p>
 
 
-        <!-- [CHANGED 5] Bootstrap Table -->
+       
         <h3 class="mt-4">Table 2: Order Summary</h3>
 
         <div class="table-responsive">
@@ -126,7 +126,7 @@
                         <td colspan="4" class="text-end">
                             Subtotal
                         </td>
-                        <td>OMR 20.500</td>
+                        <td>OMR 21.500</td>
                     </tr>
 
                     <tr>
@@ -140,7 +140,7 @@
                         <th colspan="4" class="text-end">
                             Grand Total
                         </th>
-                        <th>OMR 22.500</th>
+                        <th>OMR 23.500</th>
                     </tr>
                 </tbody>
 
@@ -149,7 +149,7 @@
         </div>
 
 
-        <!-- [CHANGED 6] Bootstrap Checkout Form -->
+       
         <h3 class="mt-4">Checkout Form</h3>
 
         <p>
@@ -159,13 +159,15 @@
             </small>
         </p>
 
-        <!-- [NEW] Bootstrap Form Validation -->
+        
         <form id="checkoutForm"
-              action="https://httpbin.org/get"
-              method="get"
-              class="needs-validation bg-light p-3 border rounded"
-              novalidate="novalidate"
-              onsubmit="validateCheckout(event)">
+        action="process_checkout.php"
+        method="POST"
+        class="needs-validation bg-light p-3 border rounded"
+        novalidate="novalidate"
+        onsubmit="validateCheckout(event)">
+
+    <input type="hidden" name="form_type" value="checkout" />
 
             <div class="mb-3">
                 <label for="fullname" class="form-label">
@@ -280,7 +282,7 @@
 
             <input type="hidden"
                    name="sample_total_omr"
-                   value="22.500" />
+                   value="23.500" />
 
 
             <input type="submit"
@@ -295,7 +297,7 @@
         </form>
 
 
-        <!-- [NEW 7] Bootstrap Modal -->
+        
         <div class="text-center mt-4">
 
             <button type="button"
@@ -333,7 +335,7 @@
                         </p>
 
                         <p>
-                            Total Amount: OMR 22.500
+                            Total Amount: OMR 23.500
                         </p>
 
                         <p>
@@ -359,7 +361,7 @@
 
 
         <p class="text-center mt-4">
-            <a href="shop.html" class="btn btn-outline-primary">
+            <a href="shop.php" class="btn btn-outline-primary">
                 Continue Shopping
             </a>
         </p>
@@ -367,7 +369,7 @@
     </div>
 
 
-    <!-- [CHANGED 8] Bootstrap Footer -->
+    
     <div id="footer" class="container-fluid bg-dark text-white text-center p-3">
 
         <p>
@@ -385,7 +387,7 @@
 
         <p>
             <a href="index.html" class="text-white">Home</a> |
-            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="shop.php" class="text-white">Shop</a> |
             <a href="about.html" class="text-white">About Us</a> |
             <a href="contact.html" class="text-white">Contact Us</a>
         </p>
@@ -393,14 +395,14 @@
     </div>
 
 
-    <!-- [NEW 9] Bootstrap JavaScript -->
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <!-- [NEW 10] JavaScript Form Validation -->
+    
     <script type="text/javascript">
 
-        // Check the checkout form when submitted.
+        
         function validateCheckout(event) {
 
             var form = document.getElementById("checkoutForm");

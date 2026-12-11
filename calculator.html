@@ -48,7 +48,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="shop.html">Shop</a>
+                        <a class="nav-link" href="shop.php">Shop</a>
                     </li>
 
                     <li class="nav-item">
@@ -102,9 +102,11 @@
         <!-- Calculator Form -->
         <h3>Select Products</h3>
 
-        <form id="billForm"
-              class="bg-light border rounded p-3 was-validated"
-              onsubmit="calculateBill(); return false;">
+       <form id="billForm"
+        class="bg-light border rounded p-3 was-validated"
+        action="process_checkout.php" method="POST">
+
+        <input type="hidden" name="form_type" value="calculator" />
 
             <div class="row">
 
@@ -114,7 +116,7 @@
                         Bahla Clay Pot (OMR 12.500)
                     </label>
 
-                    <input type="number" id="pottery"
+                    <input type="number" id="pottery" name="pottery"
                            class="form-control"
                            min="0" max="20" step="1"
                            value="0" required="required" />
@@ -127,7 +129,7 @@
                         Frankincense Box (OMR 9.000)
                     </label>
 
-                    <input type="number" id="frankincense"
+                    <input type="number" id="frankincense" name="frankincense"
                            class="form-control"
                            min="0" max="20" step="1"
                            value="0" required="required" />
@@ -140,7 +142,7 @@
                         Silver Pendant (OMR 25.000)
                     </label>
 
-                    <input type="number" id="silver"
+                    <input type="number" id="silver" name="silver"
                            class="form-control"
                            min="0" max="20" step="1"
                            value="0" required="required" />
@@ -153,7 +155,7 @@
                         Omani Kumma (OMR 15.000)
                     </label>
 
-                    <input type="number" id="kumma"
+                    <input type="number" id="kumma" name="kumma"
                            class="form-control"
                            min="0" max="20" step="1"
                            value="0" required="required" />
@@ -168,7 +170,7 @@
                     Customer Age:
                 </label>
 
-                <input type="number" id="age"
+                <input type="number" id="age" name="age"
                        class="form-control"
                        min="0" max="120"
                        value="25" required="required" />
@@ -185,7 +187,7 @@
                     Delivery Method:
                 </label>
 
-                <select id="delivery" class="form-select">
+                <select id="delivery" name="delivery" class="form-select">
                     <option value="delivery">Home Delivery</option>
                     <option value="pickup">Store Pickup</option>
                 </select>
@@ -196,8 +198,10 @@
             <div class="form-check mb-3">
 
                 <input type="checkbox"
-                       id="gift"
-                       class="form-check-input" />
+                    id="gift"
+                    name="gift"
+                    value="yes"
+                    class="form-check-input" />
 
                 <label for="gift" class="form-check-label">
                     Gift Wrapping (+ OMR 1.000)
@@ -223,16 +227,15 @@
                 Calculate Bill
             </button>
 
-            <button type="reset" class="btn btn-secondary"
-                    onclick="clearBill()">
-                Clear
-            </button>
+            <button type="reset" class="btn btn-secondary"> Clear </button>
 
         </form>
 
 
         <!-- Bill result -->
         <h3 class="mt-4">Bill Summary</h3>
+
+        <p> Your bill summary will be displayed after clicking Calculate Bill. </p>
 
         <p id="message" class="text-danger"></p>
 
@@ -277,7 +280,7 @@
         </div>
 
         <p class="text-center">
-            <a href="shop.html" class="btn btn-primary">
+            <a href="shop.php" class="btn btn-primary">
                 Continue Shopping
             </a>
         </p>
@@ -302,145 +305,21 @@
         </p>
 
         <p>
-            <a href="index.html" class="text-white">Home</a> |
-            <a href="shop.html" class="text-white">Shop</a> |
-            <a href="about.html" class="text-white">About Us</a> |
+            <a href="index.html" class="text-white">Home</a> 
+            <a href="shop.php" class="text-white">Shop</a> 
+            <a href="about.html" class="text-white">About Us</a> 
             <a href="contact.html" class="text-white">Contact Us</a>
         </p>
 
     </div>
 
 
-    <!-- Bootstrap JavaScript -->
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <!--  JavaScript Bill Calculator -->
-    <script type="text/javascript">
-
-        // This function calculates the customer bill
-        function calculateBill() {
-
-            var form = document.getElementById("billForm");
-
-            // Check that all input values are valid
-            if (!form.checkValidity()) {
-                return;
-            }
-
-            // Get product quantities from the form
-            var pottery = Number(document.getElementById("pottery").value);
-            var frankincense = Number(document.getElementById("frankincense").value);
-            var silver = Number(document.getElementById("silver").value);
-            var kumma = Number(document.getElementById("kumma").value);
-
-            // Get the customer age.
-            var age = Number(document.getElementById("age").value);
-
-            // Get the selected delivery method.
-            var deliveryMethod = document.getElementById("delivery").value;
-
-            // Check if gift wrapping is selected.
-            var gift = document.getElementById("gift").checked;
-
-
-            // Calculate total quantity of products.
-            var quantity = pottery + frankincense + silver + kumma;
-
-            // Show a message if no products are selected.
-            if (quantity == 0) {
-                document.getElementById("message").innerText =
-                    "Please select at least one product.";
-                return;
-            }
-
-            // Remove the previous error message.
-            document.getElementById("message").innerText = "";
-
-
-            // Calculate subtotal using multiplication and addition.
-            var subtotal =
-                (pottery * 12.500) +
-                (frankincense * 9.000) +
-                (silver * 25.000) +
-                (kumma * 15.000);
-
-
-            // Calculate discount.
-            // Customers above 60 receive 10% off
-            // if the subtotal is at least OMR 20.
-            var discount = 0;
-
-            if (age > 60 && subtotal >= 20) {
-                discount = subtotal * 0.10;
-            }
-            else {
-                discount = 0;
-            }
-
-
-            // Calculate delivery fee.
-            // Pickup is free.
-            // Home delivery costs OMR 2 below OMR 30.
-            var deliveryFee = 0;
-
-            if (deliveryMethod == "delivery" && subtotal < 30) {
-                deliveryFee = 2;
-            }
-            else {
-                deliveryFee = 0;
-            }
-
-
-            // Calculate gift wrapping fee.
-            var giftFee = 0;
-
-            if (gift == true) {
-                giftFee = 1;
-            }
-            else {
-                giftFee = 0;
-            }
-
-
-            // Calculate the final bill.
-            // Total = Subtotal - Discount + Delivery + Gift
-            var total = subtotal - discount + deliveryFee + giftFee;
-
-
-            // Display the results in the HTML table.
-            // toFixed(3) shows three decimal places.
-            document.getElementById("subtotal").innerText =
-                subtotal.toFixed(3);
-
-            document.getElementById("discount").innerText =
-                discount.toFixed(3);
-
-            document.getElementById("deliveryFee").innerText =
-                deliveryFee.toFixed(3);
-
-            document.getElementById("giftFee").innerText =
-                giftFee.toFixed(3);
-
-            document.getElementById("grandTotal").innerText =
-                total.toFixed(3);
-
-        }
-
-
-        // This function clears the previous bill results.
-        function clearBill() {
-
-            document.getElementById("subtotal").innerText = "0.000";
-            document.getElementById("discount").innerText = "0.000";
-            document.getElementById("deliveryFee").innerText = "0.000";
-            document.getElementById("giftFee").innerText = "0.000";
-            document.getElementById("grandTotal").innerText = "0.000";
-
-            document.getElementById("message").innerText = "";
-        }
-
-    </script>
+    
+    
 
 </body>
 </html>
