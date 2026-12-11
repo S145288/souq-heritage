@@ -4,114 +4,257 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Souq Heritage - About Us</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <div id="header">
-        <img src="images/LOGO.jpeg" alt="Souq Heritage logo">
+    <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
+        <img src="images/LOGO.jpeg" class="img-fluid rounded"
+             width="100" alt="Souq Heritage logo" />
         <h1>Souq Heritage</h1>
-        <p id="tagline">Authentic Omani crafts, directly from the artisans</p>
+        <p>Authentic Omani crafts, directly from the artisans</p>
     </div>
 
-    <div id="menu">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="artisans.html">Artisans</a></li>
-            <li><a href="login-register.html">Login/Register</a></li>
-            <li><a href="add-product.html">Add Product</a></li>
-            <li><a href="cart-checkout.html">Cart</a></li>
-            <li><a href="about.html" class="active">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-        </ul>
-    </div>
+    <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
 
-    <div id="main">
+            <a class="navbar-brand" href="index.html">Souq Heritage</a>
 
-        <h2>About Souq Heritage</h2>
-        <img src="images/about.png" alt="Omani artisan working on a handmade craft">
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <h3>Our Story</h3>
-        <p>Souq Heritage is an online marketplace that connects Omani artisans with buyers in Oman and around the world. Many artisans still depend on physical souqs and word of mouth, so their reach is limited. Our website gives them a simple way to show and sell their work online.</p>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="artisans.html">Artisans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login-register.html">Login/Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart-checkout.html">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="questionnaire.html">Questionnaire</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculator.html">Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="funpage.html">Fun Page</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
 
-        <h3>Our Mission</h3>
-        <p>To help Omani artisans reach more customers and to keep Omani heritage crafts alive for the next generation.</p>
+        </div>
+    </nav>
 
-        <h3>Our Vision</h3>
-        <p>To become the first place people visit when they want to buy authentic, handmade Omani products.</p>
+    <main class="container my-5 flex-grow-1">
 
-        <h3>Our Objectives</h3>
-        <ul>
-            <li>Give artisans a free online profile and shop</li>
-            <li>Let buyers browse by craft, region and price</li>
-            <li>Provide simple and secure ordering</li>
-            <li>Show product authenticity and artisan stories</li>
-            <li>Collect reviews to build trust</li>
-            <li>Support both local and international buyers</li>
-        </ul>
+        <h2 class="fw-bold mb-4">About Souq Heritage</h2>
 
-        <h3>How Souq Heritage Works</h3>
-        <table>
-            <tr>
-                <th rowspan="2">Step</th>
-                <th colspan="2">User Group</th>
-            </tr>
-            <tr>
-                <th>Buyers</th>
-                <th>Artisans</th>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>Create an account</td>
-                <td>Register and wait for admin approval</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Browse and search products</td>
-                <td>Add products with photos and prices</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Add items to the cart and place an order</td>
-                <td>Receive orders and update their status</td>
-            </tr>
-            <tr>
-                <td>4</td>
-                <td>Rate and review products</td>
-                <td>Get reviews and build a reputation</td>
-            </tr>
-            <tr>
-                <td colspan="3">All products and artisans are checked by the Souq Heritage admin team.</td>
-            </tr>
-        </table>
+        <div class="row align-items-center g-4 mb-5">
+            <div class="col-lg-6">
+                <img src="images/about.png" class="img-fluid rounded shadow" alt="Omani artisan working on a handmade craft">
+            </div>
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm p-4">
+                    <h3 class="h4 fw-bold mb-3">Our Story</h3>
+                    <p class="text-secondary">Souq Heritage is an online marketplace that connects Omani artisans with buyers in Oman and around the world. Many artisans still depend on physical souqs and word of mouth, so their reach is limited. Our website gives them a simple way to show and sell their work online.</p>
+                    
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-warning-subtle rounded h-100">
+                                <h4 class="h5 fw-bold">Our Mission</h4>
+                                <p class="small mb-0">To help Omani artisans reach more customers and to keep Omani heritage crafts alive for the next generation.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h4 class="h5 fw-bold">Our Vision</h4>
+                                <p class="small mb-0">To become the first place people visit when they want to buy authentic, handmade Omani products.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <h3>Our Team</h3>
-        <ul>
-            <li>Amjad Al Hosni</li>
-            <li>Azzam Al Hashmi</li>
-            <li>Ahmed Al Nadabi</li>
-        </ul>
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Our Objectives</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Give artisans a free online profile and shop</li>
+                        <li class="list-group-item">Let buyers browse by craft, region and price</li>
+                        <li class="list-group-item">Provide simple and secure ordering</li>
+                        <li class="list-group-item">Show product authenticity and artisan stories</li>
+                        <li class="list-group-item">Collect reviews to build trust</li>
+                        <li class="list-group-item">Support both local and international buyers</li>
+                    </ul>
+                </div>
+            </div>
 
-        <h3>Email Us</h3>
-        <p>Do you have a question, a suggestion, or do you want to join as an artisan? Send us an email and we will reply within two working days.</p>
-        <p>Email address:
-            <a href="mailto:s145288@student.squ.edu.om">souqheritage.team@gmail.com</a>
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Frequently Asked Questions</div>
+                    <div class="card-body">
+                        <div class="accordion" id="aboutAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                                        How are products verified for authenticity?
+                                    </button>
+                                </h2>
+                                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#aboutAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Every artisan profile and craft listing is reviewed by the Souq Heritage admin team before appearing in our public store.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                                        How can I join as an Omani artisan?
+                                    </button>
+                                </h2>
+                                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Register through our Login/Register page or send us an email with your craft details and we will reply within two working days.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                                        Do you ship internationally?
+                                    </button>
+                                </h2>
+                                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                                    <div class="accordion-body text-secondary">
+                                        Yes! We support both domestic delivery across Oman and international shipping to global customers.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="mb-5">
+            <h3 class="h4 fw-bold mb-3">How Souq Heritage Works</h3>
+            <div class="table-responsive shadow-sm rounded">
+                <table class="table table-bordered table-striped table-hover align-middle mb-0 bg-white">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th rowspan="2" class="align-middle">Step</th>
+                            <th colspan="2">User Group</th>
+                        </tr>
+                        <tr>
+                            <th>Buyers</th>
+                            <th>Artisans</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center fw-bold">1</td>
+                            <td>Create an account</td>
+                            <td>Register and wait for admin approval</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold">2</td>
+                            <td>Browse and search products</td>
+                            <td>Add products with photos and prices</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold">3</td>
+                            <td>Add items to the cart and place an order</td>
+                            <td>Receive orders and update their status</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold">4</td>
+                            <td>Rate and review products</td>
+                            <td>Get reviews and build a reputation</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="table-warning">
+                        <tr>
+                            <td colspan="3" class="text-center fw-semibold">All products and artisans are checked by the Souq Heritage admin team.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Our Team</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Amjad Al Hosni</li>
+                        <li class="list-group-item">Azzam Al Hashmi</li>
+                        <li class="list-group-item">Ahmed Al Nadabi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Email Us</div>
+                    <div class="card-body">
+                        <p>Do you have a question, a suggestion, or do you want to join as an artisan? Send us an email and we will reply within two working days.</p>
+                        <p class="mb-2"><strong>Email address:</strong> <a href="mailto:s145288@student.squ.edu.om" class="text-decoration-none">souqheritage.team@gmail.com</a></p>
+                        <p class="text-muted small mb-0">Please include your full name and a short description of your request in the email.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer" class="container-fluid bg-dark text-white text-center p-3 mt-auto">
+
+        <p>
+            &copy; 2026 Souq Heritage -
+            Sultan Qaboos University, COMP3700
         </p>
-        <p>Please include your full name and a short description of your request in the email.</p>
 
-    </div>
-
-    <div id="footer">
-        <p class="center">&copy; 2026 Souq Heritage - Sultan Qaboos University, COMP3700</p>
-        <p class="center">Email: <a href="mailto:s145288@student.squ.edu.om">souqheritage.team@gmail.com</a></p>
-        <p class="center">
-            <a href="index.html">Home</a> |
-            <a href="shop.html">Shop</a> |
-            <a href="about.html">About Us</a> |
-            <a href="contact.html">Contact Us</a>
+        <p>
+            Email:
+            <a href="mailto:souqheritage.team@gmail.com"
+               class="text-white">
+                souqheritage.team@gmail.com
+            </a>
         </p>
+
+        <p>
+            <a href="index.html" class="text-white">Home</a> |
+            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="about.html" class="text-white">About Us</a> |
+            <a href="contact.html" class="text-white">Contact Us</a>
+        </p>
+
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -4,111 +4,350 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Souq Heritage - Home</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <div id="header">
-        <img src="images/LOGO.jpeg" alt="Souq Heritage logo">
+    <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
+        <img src="images/LOGO.jpeg" class="img-fluid rounded"
+             width="100" alt="Souq Heritage logo" />
         <h1>Souq Heritage</h1>
-        <p id="tagline">Authentic Omani crafts, directly from the artisans</p>
+        <p>Authentic Omani crafts, directly from the artisans</p>
     </div>
 
-    <div id="menu">
-        <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="shop.html">Shop</a></li>
-            <li><a href="artisans.html">Artisans</a></li>
-            <li><a href="login-register.html">Login/Register</a></li>
-            <li><a href="add-product.html">Add Product</a></li>
-            <li><a href="cart-checkout.html">Cart</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-        </ul>
+    <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">Souq Heritage</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="artisans.html">Artisans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login-register.html">Login/Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart-checkout.html">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="questionnaire.html">Questionnaire</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculator.html">Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="funpage.html">Fun Page</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container my-5 flex-grow-1">
+
+        <section class="mb-5">
+            <div id="heritageCarousel" class="carousel slide shadow rounded overflow-hidden" data-bs-ride="carousel" data-bs-interval="3000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heritageCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#heritageCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#heritageCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#heritageCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="3000">
+                        <img src="images/Hero Banner.png" class="d-block w-100" alt="Omani handmade crafts in a traditional souq">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                            <h2 class="h4 fw-bold">Authentic Omani Crafts, Directly from the Artisans</h2>
+                            <p class="mb-2 d-none d-md-block">Discover handmade pottery, frankincense, silver jewellery and traditional clothing made by Omani artisans.</p>
+                            <a href="shop.html" class="btn btn-warning fw-semibold">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="images/Pottery.png" class="d-block w-100" alt="Traditional Bahla Pottery">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                            <h2 class="h4 fw-bold">Traditional Bahla Pottery</h2>
+                            <p class="mb-2 d-none d-md-block">Hand-thrown clay vessels shaped using centuries-old Omani kiln techniques.</p>
+                            <a href="shop.html" class="btn btn-warning fw-semibold">Explore Pottery</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="images/Silver.png" class="d-block w-100" alt="Nizwa Silver Jewellery">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                            <h2 class="h4 fw-bold">Nizwa Silver Craftsmanship</h2>
+                            <p class="mb-2 d-none d-md-block">Intricately engraved Omani silver jewellery and traditional khanjar accessories.</p>
+                            <a href="shop.html" class="btn btn-warning fw-semibold">Explore Silver</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="images/Frankincense.png" class="d-block w-100" alt="Dhofar Frankincense">
+                        <div class="carousel-caption bg-dark bg-opacity-75 rounded p-3">
+                            <h2 class="h4 fw-bold">Pure Dhofari Frankincense</h2>
+                            <p class="mb-2 d-none d-md-block">Harvested from Boswellia sacra trees in Salalah for aromatic and wellness traditions.</p>
+                            <a href="shop.html" class="btn btn-warning fw-semibold">Explore Frankincense</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heritageCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heritageCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Interactive Features</h2>
+                <p class="text-muted">Try our new tools, share your feedback, or test your knowledge of Omani heritage</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-warning shadow-sm text-center">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-warning text-dark align-self-center mb-2">Feedback</span>
+                            <h3 class="h5 card-title fw-bold">Customer Questionnaire</h3>
+                            <p class="card-text text-muted flex-grow-1">Help us improve Souq Heritage by completing our quick customer experience survey.</p>
+                            <a href="questionnaire.html" class="btn btn-dark mt-2">Open Questionnaire</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-warning shadow-sm text-center">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success align-self-center mb-2">Smart Tool</span>
+                            <h3 class="h5 card-title fw-bold">Craft Bill Calculator</h3>
+                            <p class="card-text text-muted flex-grow-1">Estimate your order total including artisan bundle discounts, shipping, and VAT.</p>
+                            <a href="calculator.html" class="btn btn-dark mt-2">Open Calculator</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-warning shadow-sm text-center">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary align-self-center mb-2">Interactive Game</span>
+                            <h3 class="h5 card-title fw-bold">Omani Heritage Fun Page</h3>
+                            <p class="card-text text-muted flex-grow-1">Play our interactive Omani craft matching & word puzzle game!</p>
+                            <a href="funpage.html" class="btn btn-dark mt-2">Play Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="fw-bold text-center mb-4">Shop by Craft</h2>
+            <div class="row g-4 text-center">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="shop.html"><img src="images/Pottery.png" class="card-img-top" alt="Omani pottery"></a>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Pottery</h3>
+                            <a href="shop.html" class="btn btn-outline-dark btn-sm">View Items</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="shop.html"><img src="images/Frankincense.png" class="card-img-top" alt="Frankincense"></a>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Frankincense</h3>
+                            <a href="shop.html" class="btn btn-outline-dark btn-sm">View Items</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="shop.html"><img src="images/Silver.png" class="card-img-top" alt="Silver jewellery"></a>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Silver</h3>
+                            <a href="shop.html" class="btn btn-outline-dark btn-sm">View Items</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <a href="shop.html"><img src="images/Kumma.png" class="card-img-top" alt="Traditional clothing"></a>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Clothing</h3>
+                            <a href="shop.html" class="btn btn-outline-dark btn-sm">View Items</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="fw-bold text-center mb-4">Featured Artisans</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/artisan1.png" class="card-img-top" alt="Potter from Bahla">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Salim Al-Hinai</h3>
+                            <p class="card-text text-muted">Pottery - Bahla</p>
+                            <a href="artisans.html" class="btn btn-warning btn-sm fw-semibold">Read his story</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/artisan2.png" class="card-img-top" alt="Silversmith from Nizwa">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Aisha Al-Balushi</h3>
+                            <p class="card-text text-muted">Silver jewellery - Nizwa</p>
+                            <a href="artisans.html" class="btn btn-warning btn-sm fw-semibold">Read her story</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/artisan3.png" class="card-img-top" alt="Frankincense seller from Salalah">
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Khalid Al-Mahri</h3>
+                            <p class="card-text text-muted">Frankincense - Salalah</p>
+                            <a href="artisans.html" class="btn btn-warning btn-sm fw-semibold">Read his story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Why Souq Heritage?</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">100% authentic, handmade Omani products</li>
+                        <li class="list-group-item">Your money goes directly to the artisans</li>
+                        <li class="list-group-item">Every product is checked by our admin team</li>
+                        <li class="list-group-item">Simple and secure ordering</li>
+                        <li class="list-group-item">Learn the story behind every craft</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">How It Works</div>
+                    <ol class="list-group list-group-numbered list-group-flush">
+                        <li class="list-group-item">Browse the shop by craft or region</li>
+                        <li class="list-group-item">Add your favourite items to the cart</li>
+                        <li class="list-group-item">Enter your address and place the order</li>
+                        <li class="list-group-item">Receive your handmade product</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="bg-warning text-dark py-2 border-top border-dark overflow-hidden">
+        <div class="container-fluid">
+            <p id="scrollingBanner" class="mb-0 fw-bold text-nowrap">
+                Welcome to the Souq Heritage website! Loading current date and time...
+            </p>
+        </div>
     </div>
 
-    <div id="main">
+    <div id="footer" class="container-fluid bg-dark text-white text-center p-3 mt-auto">
 
-        <div class="hero">
-            <img src="images/Hero Banner.png" alt="Omani handmade crafts in a traditional souq">
-            <h2>Authentic Omani Crafts, Directly from the Artisans</h2>
-            <p class="center">Discover handmade pottery, frankincense, silver jewellery and traditional clothing made by Omani artisans.</p>
-            <a href="shop.html" class="button">Shop Now</a>
-        </div>
-
-        <h2>Shop by Craft</h2>
-        <div class="center">
-            <div class="category">
-                <a href="shop.html"><img src="images/Pottery.png" alt="Omani pottery"></a>
-                <h3>Pottery</h3>
-            </div>
-            <div class="category">
-                <a href="shop.html"><img src="images/Frankincense.png" alt="Frankincense"></a>
-                <h3>Frankincense</h3>
-            </div>
-            <div class="category">
-                <a href="shop.html"><img src="images/Silver.png" alt="Silver jewellery"></a>
-                <h3>Silver</h3>
-            </div>
-            <div class="category">
-                <a href="shop.html"><img src="images/Kumma.png" alt="Traditional clothing"></a>
-                <h3>Clothing</h3>
-            </div>
-        </div>
-
-        <h2>Featured Artisans</h2>
-        <div class="center">
-            <div class="card">
-                <img src="images/artisan1.png" alt="Potter from Bahla">
-                <h3>Salim Al-Hinai</h3>
-                <p class="center">Pottery - Bahla</p>
-                <a href="artisans.html">Read his story</a>
-            </div>
-            <div class="card">
-                <img src="images/artisan2.png" alt="Silversmith from Nizwa">
-                <h3>Aisha Al-Balushi</h3>
-                <p class="center">Silver jewellery - Nizwa</p>
-                <a href="artisans.html">Read her story</a>
-            </div>
-            <div class="card">
-                <img src="images/artisan3.png" alt="Frankincense seller from Salalah">
-                <h3>Khalid Al-Mahri</h3>
-                <p class="center">Frankincense - Salalah</p>
-                <a href="artisans.html">Read his story</a>
-            </div>
-        </div>
-
-        <h2>Why Souq Heritage?</h2>
-        <ul>
-            <li>100% authentic, handmade Omani products</li>
-            <li>Your money goes directly to the artisans</li>
-            <li>Every product is checked by our admin team</li>
-            <li>Simple and secure ordering</li>
-            <li>Learn the story behind every craft</li>
-        </ul>
-
-        <h2>How It Works</h2>
-        <ol>
-            <li>Browse the shop by craft or region</li>
-            <li>Add your favourite items to the cart</li>
-            <li>Enter your address and place the order</li>
-            <li>Receive your handmade product</li>
-        </ol>
-
-    </div>
-
-    <div id="footer">
-        <p class="center">&copy; 2026 Souq Heritage - Sultan Qaboos University, COMP3700</p>
-        <p class="center">Email: <a href="mailto:souqheritage.team@gmail.com">souqheritage.team@gmail.com</a></p>
-        <p class="center">
-            <a href="index.html">Home</a> |
-            <a href="shop.html">Shop</a> |
-            <a href="about.html">About Us</a> |
-            <a href="contact.html">Contact Us</a>
+        <p>
+            &copy; 2026 Souq Heritage -
+            Sultan Qaboos University, COMP3700
         </p>
+
+        <p>
+            Email:
+            <a href="mailto:souqheritage.team@gmail.com"
+               class="text-white">
+                souqheritage.team@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <a href="index.html" class="text-white">Home</a> |
+            <a href="shop.html" class="text-white">Shop</a> |
+            <a href="about.html" class="text-white">About Us</a> |
+            <a href="contact.html" class="text-white">Contact Us</a>
+        </p>
+
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * Updates the welcome message with the live date and time
+         * and animates the banner horizontally across the screen.
+         */
+        const bannerElement = document.getElementById("scrollingBanner");
+        let positionX = window.innerWidth; // Start from the right edge of the viewport
+
+        // Function to format and update the live date and time string
+        function updateBannerText() {
+            const now = new Date();
+            const currentDate = now.toLocaleDateString("en-GB", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+            const currentTime = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            bannerElement.textContent =
+                `Welcome to the Souq Heritage website! Today is ${currentDate}, and the time is ${currentTime}`;
+        }
+
+        // Function to smoothly move the banner from right to left
+        function animateBanner() {
+            positionX -= 2; // Move 2 pixels left per frame
+            const textWidth = bannerElement.offsetWidth;
+
+            // Reset position to the right edge once the text completely exits the left edge
+            if (positionX < -textWidth) {
+                positionX = window.innerWidth;
+            }
+
+            // Apply horizontal translation via DOM transform property
+            bannerElement.style.transform = `translateX(${positionX}px)`;
+            requestAnimationFrame(animateBanner);
+        }
+
+        // Initialize banner text immediately, refresh clock every second, and start smooth scroll
+        updateBannerText();
+        setInterval(updateBannerText, 1000);
+        requestAnimationFrame(animateBanner);
+    </script>
 </body>
 </html>
-
-
