@@ -3,127 +3,101 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Souq Heritage - Login / Register</title>
-    <!-- Load Bootstrap 5 CSS CDN (No custom/inline CSS) -->
+    <title>Souq Heritage - Register</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body class="bg-light text-dark d-flex flex-column min-vh-100">
 
     <div id="header" class="container-fluid bg-warning text-dark text-center p-3">
-        <img src="images/LOGO.jpeg" class="img-fluid rounded"
-             width="100" alt="Souq Heritage logo" />
+        <img src="images/LOGO.jpeg" class="img-fluid rounded" width="100" alt="Souq Heritage logo" />
         <h1>Souq Heritage</h1>
         <p>Authentic Omani crafts, directly from the artisans</p>
     </div>
 
     <nav id="menu" class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-
-            <a class="navbar-brand" href="index.html">
-                Souq Heritage
-            </a>
-
-            <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarMenu"
-                    aria-controls="navbarMenu"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
-
+            <a class="navbar-brand" href="index.html">Souq Heritage</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <ul class="navbar-nav">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="shop.html">Shop</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="artisans.html">Artisans</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active" href="login-register.html">Login/Register</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="add-product.html">Add Product</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="cart-checkout.html">Cart</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="calculator.html">Calculator</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">About Us</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contact Us</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="funpage.html">funpage</a>
-                    </li>
-
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artisans.php">Artisans</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="login-register.html">Login/Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="add-product.html">Add Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart-checkout.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="calculator.html">Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="funpage.html">funpage</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Main Form Container -->
     <main class="container my-4 flex-grow-1">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
                 <div class="bg-white border rounded p-4 shadow-sm">
-                    <h2 class="h3 fw-bold mb-1 text-danger">User Registration Form</h2>
-                    <p class="text-muted mb-4">Create an account to track orders and interact with artisans.</p>
+                    <h2 class="h3 fw-bold mb-1 text-danger">User / Artisan Registration</h2>
+                    <p class="text-muted mb-4">Register as a buyer or an Omani craft artisan.</p>
 
-                    <form id="regForm" action="https://httpbin.org/get" method="get" class="needs-validation" novalidate="novalidate">
+                    <form id="registerForm" action="process_register.php" method="post" novalidate="novalidate" onsubmit="return validateRegister();">
                         <div class="mb-3">
                             <label for="fullname" class="form-label fw-semibold">Full Name:</label>
-                            <input type="text" class="form-control" id="fullname" name="fullname" required="required" />
-                            <div class="invalid-feedback">Please enter your full name.</div>
+                            <input type="text" class="form-control" id="fullname" name="fullname" />
+                            <div class="invalid-feedback">Enter 3 to 50 letters/spaces with at least two words.</div>
                         </div>
 
                         <div class="mb-3">
                             <label for="email" class="form-label fw-semibold">Email Address:</label>
-                            <input type="email" class="form-control" id="email" name="email" required="required" />
-                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                            <input type="text" class="form-control" id="email" name="email" />
+                            <div class="invalid-feedback">Enter a valid email address (example@domain.com).</div>
                         </div>
 
                         <div class="mb-3">
                             <label for="password" class="form-label fw-semibold">Password:</label>
-                            <input type="password" class="form-control" id="password" name="password" required="required" />
-                            <div class="invalid-feedback">Please enter a password.</div>
+                            <input type="password" class="form-control" id="password" name="password" />
+                            <div class="invalid-feedback">Use 8 to 20 characters with at least one letter and one number.</div>
                         </div>
 
                         <div class="mb-3">
-                            <span class="form-label d-block fw-semibold">User Type:</span>
+                            <label for="confirmPassword" class="form-label fw-semibold">Confirm Password:</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" />
+                            <div class="invalid-feedback">Passwords must match.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="form-label d-block fw-semibold">Account Type:</span>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="usertype" id="usertypeBuyer" value="buyer" checked="checked" />
-                                <label class="form-check-label" for="usertypeBuyer">Buyer</label>
+                                <input class="form-check-input" type="radio" name="usertype" id="typeBuyer" value="buyer" checked="checked" onchange="toggleArtisanBox();" />
+                                <label class="form-check-label" for="typeBuyer">Buyer</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="usertype" id="usertypeArtisan" value="artisan" />
-                                <label class="form-check-label" for="usertypeArtisan">Artisan</label>
+                                <input class="form-check-input" type="radio" name="usertype" id="typeArtisan" value="artisan" onchange="toggleArtisanBox();" />
+                                <label class="form-check-label" for="typeArtisan">Artisan</label>
                             </div>
                         </div>
 
-                        <p class="small text-danger mb-3">* Required fields for system verification.</p>
+                        <div id="artisanFields" class="d-none">
+                            <div class="mb-3">
+                                <label for="region" class="form-label fw-semibold">Region / City:</label>
+                                <input type="text" class="form-control" id="region" name="region" placeholder="e.g., Nizwa, Sur, Bahla" />
+                                <div class="invalid-feedback">Enter 2 to 40 letters/spaces for the region or city.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="specialty" class="form-label fw-semibold">Craft Specialty:</label>
+                                <input type="text" class="form-control" id="specialty" name="specialty" placeholder="e.g., Omani Khanjar, Pottery" />
+                                <div class="invalid-feedback">Enter 2 to 60 letters/spaces for the craft specialty.</div>
+                            </div>
+                        </div>
 
                         <button type="submit" class="btn btn-danger">Register</button>
-                        <button type="reset" class="btn btn-secondary">Reset</button>
+                        <button type="reset" class="btn btn-secondary" onclick="resetFormState();">Reset</button>
                     </form>
                 </div>
             </div>
@@ -131,47 +105,103 @@
     </main>
 
     <div id="footer" class="container-fluid bg-dark text-white text-center p-3">
-
-        <p>
-            &copy; 2026 Souq Heritage -
-            Sultan Qaboos University, COMP3700
-        </p>
-
-        <p>
-            Email:
-            <a href="mailto:souqheritage.team@gmail.com"
-               class="text-white">
-                souqheritage.team@gmail.com
-            </a>
-        </p>
-
+        <p>&copy; 2026 Souq Heritage - Sultan Qaboos University, COMP3700</p>
+        <p>Email: <a href="mailto:souqheritage.team@gmail.com" class="text-white">souqheritage.team@gmail.com</a></p>
         <p>
             <a href="index.html" class="text-white">Home</a> |
             <a href="shop.html" class="text-white">Shop</a> |
             <a href="about.html" class="text-white">About Us</a> |
             <a href="contact.html" class="text-white">Contact Us</a>
         </p>
-
     </div>
 
-    <!-- Bootstrap JS Bundle CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JavaScript to trigger Bootstrap validation feedback on form submit -->
     <script type="text/javascript">
-        function setupRegValidation() {
-            var form = document.getElementById("regForm");
-            form.onsubmit = function (event) {
-                // Prevent form submission if any required field is invalid
-                if (!form.checkValidity()) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-                // Apply Bootstrap validation styling
-                form.classList.add("was-validated");
-            };
+        // Set Bootstrap valid or invalid class on one field
+        function setStatus(field, ok) {
+            if (ok) {
+                field.classList.remove("is-invalid");
+                field.classList.add("is-valid");
+            } else {
+                field.classList.remove("is-valid");
+                field.classList.add("is-invalid");
+            }
         }
-        window.onload = setupRegValidation;
+
+        // Show extra fields only when Artisan is chosen
+        function toggleArtisanBox() {
+            var isArtisan = document.getElementById("typeArtisan").checked;
+            var box = document.getElementById("artisanFields");
+            if (isArtisan) {
+                box.classList.remove("d-none");
+            } else {
+                box.classList.add("d-none");
+            }
+        }
+
+        // Clear validation marks on form reset
+        function resetFormState() {
+            var ids = ["fullname", "email", "password", "confirmPassword", "region", "specialty"];
+            for (var i = 0; i < ids.length; i++) {
+                var el = document.getElementById(ids[i]);
+                el.classList.remove("is-valid");
+                el.classList.remove("is-invalid");
+            }
+            toggleArtisanBox();
+        }
+
+        // Validate inputs before sending POST request to process_register.php
+        function validateRegister() {
+            var okAll = true;
+
+            var nameEl = document.getElementById("fullname");
+            var emailEl = document.getElementById("email");
+            var passEl = document.getElementById("password");
+            var confEl = document.getElementById("confirmPassword");
+            var isArtisan = document.getElementById("typeArtisan").checked;
+
+            var nameVal = nameEl.value.trim();
+            var emailVal = emailEl.value.trim();
+            var passVal = passEl.value;
+            var confVal = confEl.value;
+
+            // Name: 3 to 50 chars, letters/spaces, at least two words
+            var nameOk = nameVal.length >= 3 && nameVal.length <= 50 && /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/.test(nameVal);
+            setStatus(nameEl, nameOk);
+            if (!nameOk) okAll = false;
+
+            // Email: basic text@domain.ext format
+            var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+            setStatus(emailEl, emailOk);
+            if (!emailOk) okAll = false;
+
+            // Password: 8 to 20 chars with at least one letter and one digit
+            var passOk = passVal.length >= 8 && passVal.length <= 20 && /[A-Za-z]/.test(passVal) && /[0-9]/.test(passVal);
+            setStatus(passEl, passOk);
+            if (!passOk) okAll = false;
+
+            // Confirm password: must match password
+            var confOk = confVal.length > 0 && confVal === passVal;
+            setStatus(confEl, confOk);
+            if (!confOk) okAll = false;
+
+            // Artisan fields: check region and craft specialty if Artisan is selected
+            if (isArtisan) {
+                var regionEl = document.getElementById("region");
+                var specEl = document.getElementById("specialty");
+
+                var regionOk = /^[A-Za-z ]{2,40}$/.test(regionEl.value.trim());
+                setStatus(regionEl, regionOk);
+                if (!regionOk) okAll = false;
+
+                var specOk = /^[A-Za-z ]{2,60}$/.test(specEl.value.trim());
+                setStatus(specEl, specOk);
+                if (!specOk) okAll = false;
+            }
+
+            return okAll;
+        }
     </script>
 </body>
 </html>
