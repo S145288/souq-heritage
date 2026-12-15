@@ -279,9 +279,6 @@ function displayProducts($products) {
         
         <h2 class="mt-5">Product Table</h2>
 
-        <p>
-            Search results and new products will appear in this table.
-        </p>
 
         <div class="table-responsive">
     <table class="table table-bordered table-striped table-hover">
