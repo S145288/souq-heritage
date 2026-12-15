@@ -8,7 +8,7 @@ $playerScore = isset($_POST["player_score"]) ? intval($_POST["player_score"]) : 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Souq Heritage - Score Summary</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light text-dark d-flex flex-column min-vh-100">
     <main class="container my-5 flex-grow-1">
